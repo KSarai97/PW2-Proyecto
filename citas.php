@@ -221,27 +221,16 @@ if ($fechaSeleccionada !== '') {
 <body>
 
     <header class="site-header">
-
         <nav class="navbar">
-
             <ul>
-
                 <li><a href="index.php">Página principal</a></li>
-
                 <li><a href="perfilUs.php">Perfil de usuario</a></li>
-
                 <li><a href="perfilEspecialista.php">Perfil especialista</a></li>
-
                 <li><a href="calendario.php">Calendario de citas</a></li>
-
                 <li><a href="foro.html">Foro</a></li>
-
-                <li><a href="logout.php" title="Cerrar sesión">Cerrar sesión</a></li>
-
+                 <li><a href="logout.php" title="Cerrar sesión">Cerrar sesión</a></li>
             </ul>
-
         </nav>
-
     </header>
 
     <main class="main-content">
