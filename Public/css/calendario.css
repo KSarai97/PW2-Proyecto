@@ -309,7 +309,8 @@
 ===================================== */
 
 .status-cancelled {
-    background-color: #f5dddd;
+    background-color: #aa5555;
+ /*   background-color: #f5dddd;*/
     color: #a33d3d;
 }
 
@@ -401,4 +402,48 @@
 .status-completed {
     background-color: #d1fae5;
     color: #065f46;
+}
+
+
+.appointment-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.appointment-actions form {
+    margin: 0;
+}
+
+.appointment-actions .button {
+    display: inline-block;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.edit-button {
+    background-color: #6b9b82;
+    color: white;
+}
+
+.edit-button:hover {
+    background-color: #527e68;
+}
+
+.cancel-button {
+    background-color: #c97878;
+    color: white;
+}
+
+.cancel-button:hover {
+    background-color: #aa5555;
 }

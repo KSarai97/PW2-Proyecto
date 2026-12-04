@@ -4,6 +4,16 @@ require_once __DIR__ . '/../../vendor/autoload.php';
 use App\Controllers\CitaController;
 
 $controller = new CitaController();
+
+// Procesar cancelación de una cita
+if (
+    $_SERVER['REQUEST_METHOD'] === 'POST' &&
+    isset($_POST['cancelar'])
+) {
+    $controller->cancelarCita();
+}
+
+// Cargar calendario
 $data = $controller->cargarCalendario($_GET['mes'] ?? null);
 $e = fn($val) => htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8');
 
@@ -82,29 +92,94 @@ $diasSemana = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
                         No hay citas registradas en este mes. <a href="citas.php">Agendar una cita</a>.
                     </p>
                 <?php else: ?>
-                    <?php foreach ($data['listadoCitas'] as $cita): ?>
-                        <?php
-                        $confirmada = strtolower($cita['estado']) === 'confirmada';
-                        $claseEstado = $confirmada ? 'status-confirmed' : 'status-pending';
-                        ?>
-                        <div class="appointment-card">
-                            <div class="appointment-date">
-                                <span class="day"><?= $e($cita['dia_dos_digitos']) ?></span>
-                                <span class="month"><?= $e($cita['mes_corto']) ?></span>
-                            </div>
-                            <div class="appointment-info">
-                                <strong><?= $e($cita['especialista_nombre']) ?></strong>
-                                <p><?= $e($cita['especialidad']) ?> — <?= $e($cita['hora']) ?> · Modalidad: <?= $e($cita['modalidad']) ?></p>
-                              <p>
-    Disponibilidad del especialista:
-    <?= $e($cita['horarios_especialista'] ?? 'No especificada') ?>
-</p>
-                            </div>
-                            <span class="appointment-status <?= $e($claseEstado) ?>">
-                                <?= $e($cita['estado']) ?>
-                            </span>
-                        </div>
-                    <?php endforeach; ?>
+                   
+<?php foreach ($data['listadoCitas'] as $cita): ?>
+
+    <?php
+    $estado = strtolower($cita['estado']);
+    $esPendiente = $estado === 'pendiente';
+
+    $claseEstado = $esPendiente
+        ? 'status-pending'
+        : 'status-confirmed';
+    ?>
+
+    <div class="appointment-card">
+
+        <div class="appointment-date">
+            <span class="day">
+                <?= $e($cita['dia_dos_digitos']) ?>
+            </span>
+
+            <span class="month">
+                <?= $e($cita['mes_corto']) ?>
+            </span>
+        </div>
+
+        <div class="appointment-info">
+
+            <strong>
+                <?= $e($cita['especialista_nombre']) ?>
+            </strong>
+
+            <p>
+                <?= $e($cita['especialidad']) ?>
+                — <?= $e($cita['hora']) ?>
+                · Modalidad: <?= $e($cita['modalidad']) ?>
+            </p>
+
+            <?php if (!empty($cita['motivo'])): ?>
+                <p>
+                    Motivo: <?= $e($cita['motivo']) ?>
+                </p>
+            <?php endif; ?>
+
+        </div>
+
+        <span class="appointment-status <?= $e($claseEstado) ?>">
+            <?= $e($cita['estado']) ?>
+        </span>
+
+        <?php if ($esPendiente): ?>
+
+            <div class="appointment-actions">
+
+                <!-- MODIFICAR CITA -->
+                <a
+                    href="citas.php?id=<?= urlencode($cita['id']) ?>"
+                    class="button edit-button"
+                >
+                    Modificar
+                </a>
+
+                <!-- CANCELAR CITA -->
+                <form method="POST" action="calendario.php">
+
+                    <input
+                        type="hidden"
+                        name="id_cita"
+                        value="<?= $e($cita['id']) ?>"
+                    >
+
+                    <button
+                        type="submit"
+                        name="cancelar"
+                        class="button cancel-button"
+                        onclick="return confirm('¿Estás seguro de que deseas cancelar esta cita?');"
+                    >
+                        Cancelar
+                    </button>
+
+                </form>
+
+            </div>
+
+        <?php endif; ?>
+
+    </div>
+
+<?php endforeach; ?>
+
                 <?php endif; ?>
             </div>
         </div>
