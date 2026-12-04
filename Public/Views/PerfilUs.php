@@ -31,7 +31,7 @@ $e = fn($val) => htmlspecialchars((string) $val, ENT_QUOTES, 'UTF-8');
     <header class="site-header">
         <nav class="navbar" aria-label="Navegación principal">
             <ul>
-                <li><a href="/../index.php" title="Regresa a la pagina principal">Pagina principal</a></li>
+                <li><a href="../../index.php" title="Regresa a la pagina principal">Pagina principal</a></li>
                 <li><a href="Especialistas.php" title="Conoce a nuestros especialistas">Especialistas</a></li>
                 <li><a href="citas.html" title="Agenda una cita con un especialista">Agendar citas</a></li>
                 <li><a href="calendario.html" title="Comprueba las citas registradas">Calendario de citas</a></li>

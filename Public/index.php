@@ -25,6 +25,7 @@ define('BASE_URL', 'http://localhost:8000/');
                     <?php endif; ?>
                     <li><a href="/Public/Views/Especialistas.php" title="Conoce a nuestros especialistas">Especialistas</a></li>
                     <li><a href="/Public/Views/citas.php" title="Agendar cita">Agendar citas</a></li>
+                    
                     <li><a href="/Public/Views/calendario.php" title="Calendario">Calendario de citas</a></li>
                     <li><a href="/Public/Views/Foro.php" title="Foro">Foro</a></li>
                     <li><a href="/Public/Views/logout.php" title="Cerrar sesión">Cerrar sesión</a></li>
