@@ -17,12 +17,17 @@ class CitaController {
             (string) ($doc['apellido_materno'] ?? '')
         );
 
+        $horarios = !empty($doc['horarios'])
+            ? (string) $doc['horarios']
+            : 'Lunes a Viernes: 9:00 AM - 6:00 PM';
+
         return [
             'id' => (string) $doc['_id'],
             'nombre_completo' => $nombreCompleto !== '' ? $nombreCompleto : ((string) ($doc['usuario'] ?? 'Especialista')),
             'especialidad' => !empty($doc['especialidad']) ? (string) $doc['especialidad'] : 'Psicología Clínica',
-            'horarios' => !empty($doc['horarios']) ? (string) $doc['horarios'] : 'Lunes a Viernes: 9:00 AM - 6:00 PM',
+            'horarios' => $horarios,
             'modalidad' => !empty($doc['modalidad']) ? (string) $doc['modalidad'] : 'Presencial y En línea',
+            'dias_semana' => $this->obtenerDiasPermitidos($horarios),
         ];
     }
 
@@ -36,14 +41,22 @@ class CitaController {
         $modelo = new CitaModel();
         $docs = $modelo->obtenerEspecialistas();
         $especialistas = [];
+        $ocupadasPorEspecialista = [];
+
+        
 
         foreach ($docs as $doc) {
             $especialistas[] = $this->formatearEspecialista($doc);
         }
 
+        foreach ($especialistas as $esp) {
+            $ocupadasPorEspecialista[$esp['id']] = $modelo->obtenerCitasOcupadasPorEspecialista($esp['id']);
+        }
+
         return [
             'especialistas' => $especialistas,
             'especialistaSeleccionado' => trim($_GET['especialista_id'] ?? ''),
+            'ocupadasPorEspecialista' => $ocupadasPorEspecialista,
         ];
     }
 
@@ -67,6 +80,12 @@ class CitaController {
 
         if ($especialistaId === '' || $modalidad === '' || $fecha === '' || $hora === '') {
             echo "<script>alert('Completa todos los campos obligatorios de la cita.'); window.history.back();</script>";
+            exit();
+        }
+
+        $hoy = date('Y-m-d');
+        if ($fecha < $hoy) {
+            echo "<script>alert('No puedes agendar una cita en una fecha anterior a hoy.'); window.history.back();</script>";
             exit();
         }
 
@@ -195,6 +214,79 @@ class CitaController {
             'hoyFecha' => date('Y-m-d'),
             'citasPorDia' => $citasPorDia,
             'listadoCitas' => $listadoCitas,
+            'esEspecialista' => ((string) ($_SESSION['rol'] ?? '0')) === '1',
         ];
+    }
+
+    public function responderCita(): void {
+        $this->asegurarSesion();
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header("Location: calendario.php");
+            exit();
+        }
+
+        if (empty($_SESSION['correo']) || (string) ($_SESSION['rol'] ?? '') !== '1') {
+            echo "<script>alert('Solo los especialistas pueden responder solicitudes de cita.'); window.location.href='calendario.php';</script>";
+            exit();
+        }
+
+        $citaId = trim($_POST['cita_id'] ?? '');
+        $accion = trim($_POST['accion'] ?? '');
+        $mes = trim($_POST['mes'] ?? date('Y-m'));
+        $motivoRechazo = trim($_POST['motivo_rechazo'] ?? '');
+
+        if ($citaId === '' || !in_array($accion, ['aceptar', 'negar'], true)) {
+            header("Location: calendario.php?mes=" . urlencode($mes));
+            exit();
+        }
+
+        if ($accion === 'negar' && $motivoRechazo === '') {
+            echo "<script>alert('Escribe el motivo por el cual se rechaza la cita.'); window.history.back();</script>";
+            exit();
+        }
+
+        $nuevoEstado = $accion === 'aceptar' ? 'Aceptado' : 'Rechazada';
+        $modelo = new CitaModel();
+        $modelo->actualizarEstadoCita(
+            $citaId,
+            $nuevoEstado,
+            (string) ($_SESSION['id'] ?? ''),
+            $motivoRechazo
+        );
+
+        header("Location: calendario.php?mes=" . urlencode($mes));
+        exit();
+    }
+
+    private function obtenerDiasPermitidos(string $textoHorarios): array {
+        $texto = mb_strtolower($textoHorarios, 'UTF-8');
+        $mapa = [
+            'domingo' => 0, 'dom' => 0,
+            'lunes' => 1, 'lun' => 1,
+            'martes' => 2, 'mar' => 2,
+            'miércoles' => 3, 'miercoles' => 3, 'mié' => 3, 'mie' => 3,
+            'jueves' => 4, 'jue' => 4,
+            'viernes' => 5, 'vie' => 5,
+            'sábado' => 6, 'sabado' => 6, 'sáb' => 6, 'sab' => 6,
+        ];
+
+        if (preg_match('/(lunes|lun)\s*(?:a|-|al)\s*(viernes|vie|sábado|sabado|sáb|sab|domingo|dom)/u', $texto, $m)) {
+            $inicio = $mapa[$m[1]] ?? 1;
+            $fin = $mapa[$m[2]] ?? 5;
+            $dias = [];
+            for ($d = $inicio; $d <= $fin; $d++) {
+                $dias[] = $d;
+            }
+            return $dias;
+        }
+
+        $encontrados = [];
+        foreach ($mapa as $clave => $numDia) {
+            if (str_contains($texto, $clave)) {
+                $encontrados[$numDia] = true;
+            }
+        }
+
+        return !empty($encontrados) ? array_keys($encontrados) : [1, 2, 3, 4, 5];
     }
 }

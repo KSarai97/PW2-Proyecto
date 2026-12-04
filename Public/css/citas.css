@@ -110,6 +110,112 @@ legend {
     background-color: #2f5348;
 }
 
+.picker {
+    margin-top: 8px;
+}
+
+.month-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 14px;
+}
+
+.month-navigation h2 {
+    min-width: 170px;
+    text-align: center;
+    font-size: 19px;
+    color: var(--salvia-oscuro);
+}
+
+.nav-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--fondo-suave);
+    color: var(--tinta);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background-color: var(--salvia);
+    color: #ffffff;
+}
+
+.nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.day-label {
+    text-align: center;
+    font-weight: 700;
+    color: var(--tinta-suave);
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.picker button.calendar-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    background-color: var(--fondo);
+    border: 1px solid var(--linea);
+    border-radius: 12px;
+    color: var(--tinta);
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.picker .calendar-day.empty {
+    background: transparent;
+    border-color: transparent;
+}
+
+.picker button.calendar-day:hover:not(:disabled) {
+    background-color: var(--fondo-suave);
+}
+
+.picker button.calendar-day.today {
+    border-color: var(--salvia-oscuro);
+    border-width: 2px;
+    font-weight: 700;
+}
+
+.picker button.calendar-day.selected {
+    background-color: var(--salvia-oscuro);
+    border-color: var(--salvia-oscuro);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.picker button.calendar-day:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+.picked-date {
+    text-align: center;
+    font-size: 14px;
+    color: var(--tinta-suave);
+}
+
 @media (max-width: 600px) {
     .container {
         padding: 24px 16px;

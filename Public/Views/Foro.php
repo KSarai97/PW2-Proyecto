@@ -26,8 +26,10 @@ $categorias = ['Todas las discusiones', 'Diagnósticos', 'Consejos', 'Dudas y Ac
             <ul>
                 <li><a href="../index.php">Página principal</a></li>
                 <li><a href="perfilUs.php">Mi perfil</a></li>
-                <li><a href="Especialistas.php">Especialistas</a></li>
-                <li><a href="citas.html">Agendar citas</a></li>
+                <?php if (($_SESSION['rol'] ?? '') !== '1'): ?>
+                        <li><a href="/Views/Especialistas.php" title="Conoce a nuestros especialistas">Especialistas</a></li>
+                        <li><a href="/Views/citas.php" title="Agendar cita">Agendar citas</a></li>
+                <?php endif; ?>
                 <li><a href="calendario.html">Calendario de citas</a></li>
                 <li><a href="logout.php">Cerrar sesión</a></li>
             </ul>

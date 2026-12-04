@@ -68,4 +68,49 @@ class CitaModel {
 
         return $citas;
     }
+    public function actualizarEstadoCita(string $citaId, string $nuevoEstado, ?string $especialistaId = null, string $motivoRechazo = ''): bool {
+        try {
+            $filtro = ['_id' => new ObjectId($citaId)];
+            if ($especialistaId !== null && $especialistaId !== '') {
+                $filtro['especialista_id'] = $especialistaId;
+            }
+
+            $setCampos = ['estado' => $nuevoEstado];
+            if ($nuevoEstado === 'Rechazada') {
+                $setCampos['motivo_rechazo'] = $motivoRechazo;
+            } else {
+                $setCampos['motivo_rechazo'] = '';
+            }
+
+            $resultado = $this->citasCollection->updateOne(
+                $filtro,
+                ['$set' => $setCampos]
+            );
+
+            return $resultado->getModifiedCount() > 0 || $resultado->getMatchedCount() > 0;
+        } catch (\Exception $e) {
+            return false;
+        }
+    }
+
+    public function obtenerCitasOcupadasPorEspecialista(string $especialistaId): array {
+        $cursor = $this->citasCollection->find(
+            [
+                'especialista_id' => $especialistaId,
+                'estado' => ['$ne' => 'Rechazada'],
+            ],
+            ['projection' => ['fecha' => 1, 'hora' => 1]]
+        );
+
+        $ocupadas = [];
+        foreach ($cursor as $doc) {
+            $fecha = (string) ($doc['fecha'] ?? '');
+            $hora = (string) ($doc['hora'] ?? '');
+            if ($fecha !== '') {
+                $ocupadas[$fecha][] = $hora;
+            }
+        }
+
+        return $ocupadas;
+    }
 }
