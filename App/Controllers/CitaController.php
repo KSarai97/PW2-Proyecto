@@ -43,27 +43,31 @@ class CitaController {
         }
     }
 
-    private function redirigirError(string $tipo): void {
+    
+private function redirigirError(string $tipo): void {
 
-        $_SESSION['datosError'] = [
-            'fecha' => $_POST['fecha'] ?? '',
-            'hora' => $_POST['hora'] ?? '',
-            'id_especialista' => $_POST['id_especialista'] ?? '',
-            'modalidad' => $_POST['modalidad'] ?? '',
-            'motivo' => $_POST['motivo'] ?? ''
-        ];
+    $this->asegurarSesion();
 
-        $idCita = $_POST['id_cita'] ?? '';
+    $_SESSION['datosError'] = [
+        'fecha' => $_POST['fecha'] ?? '',
+        'hora' => $_POST['hora'] ?? '',
+        'id_especialista' => $_POST['id_especialista'] ?? '',
+        'modalidad' => $_POST['modalidad'] ?? '',
+        'motivo' => $_POST['motivo'] ?? ''
+    ];
 
-        $url = 'citas.php?error=' . urlencode($tipo);
+    $idCita = $_POST['id_cita'] ?? '';
 
-        if (preg_match('/^[a-fA-F0-9]{24}$/', $idCita)) {
-            $url .= '&id=' . urlencode($idCita);
-        }
+    $url = 'citas.php?error=' . urlencode($tipo);
 
-        header("Location: " . $url);
-        exit();
+    if (preg_match('/^[a-fA-F0-9]{24}$/', $idCita)) {
+        $url .= '&id=' . urlencode($idCita);
     }
+
+    header("Location: " . $url);
+    exit();
+}
+
 
     // =====================================
     // CARGAR FORMULARIO DE CITA
@@ -238,15 +242,14 @@ class CitaController {
         }
 
         // Comprobar horario ocupado.
-
-        if ($modelo->horarioOcupado(
-            $especialistaId,
-            $fecha,
-            $hora,
-            $idCita !== '' ? $idCita : null
-        )) {
-            $this->redirigirError('ocupado');
-        }
+if ($modelo->horarioOcupado(
+    $especialistaId,
+    $fecha,
+    $hora,
+    $idCita !== '' ? $idCita : null
+)) {
+    $this->redirigirError('ocupado');
+}
 
         // Preparar información de la cita.
 

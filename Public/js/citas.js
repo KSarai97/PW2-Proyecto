@@ -19,6 +19,16 @@ const textoFecha = document.getElementById('fecha-elegida');
 const errorFecha = document.getElementById('fecha-error');
 const formulario = document.getElementById('form-cita');
 
+const campoEspecialista = document.getElementById('especialista');
+
+const campoIdCita = document.querySelector(
+    'input[name="id_cita"]'
+);
+
+let horariosOcupados = new Set();
+let numeroSolicitud = 0;
+
+
 const hoy = new Date();
 hoy.setHours(0, 0, 0, 0);
 
@@ -60,7 +70,36 @@ function actualizarHorarios() {
         fechaHoraCita.setHours(horas, minutos, 0, 0);
 
         // Bloquear horarios anteriores o iguales a la hora actual.
-        const deshabilitar = fechaHoraCita <= ahora;
+        const estaOcupado = horariosOcupados.has(radio.value);
+
+const deshabilitar =
+    fechaHoraCita <= ahora || estaOcupado;
+
+radio.disabled = deshabilitar;
+
+if (deshabilitar && radio.checked) {
+    radio.checked = false;
+}
+
+const etiqueta = radio.closest('.time-option');
+
+if (etiqueta) {
+
+    etiqueta.classList.toggle(
+        'hora-ocupada',
+        estaOcupado
+    );
+
+    etiqueta.classList.toggle(
+        'hora-deshabilitada',
+        fechaHoraCita <= ahora
+    );
+}
+
+// Cuando cambia el especialista.
+campoEspecialista.addEventListener('change', () => {
+    cargarHorariosOcupados();
+});
 
         radio.disabled = deshabilitar;
 
@@ -80,6 +119,53 @@ function actualizarHorarios() {
         }
 
     });
+}
+
+
+
+async function cargarHorariosOcupados() {
+
+    if (!campoFecha.value || !campoEspecialista.value) {
+        horariosOcupados.clear();
+        actualizarHorarios();
+        return;
+    }
+
+    const solicitud = ++numeroSolicitud;
+
+    const parametros = new URLSearchParams({
+        especialista_id: campoEspecialista.value,
+        fecha: campoFecha.value,
+        id_cita: campoIdCita ? campoIdCita.value : ''
+    });
+
+    try {
+
+        const respuesta = await fetch(
+            'horarios_ocupados.php?' + parametros.toString(),
+            { cache: 'no-store' }
+        );
+
+        if (!respuesta.ok) {
+            throw new Error('Error al consultar horarios');
+        }
+
+        const datos = await respuesta.json();
+
+        if (solicitud !== numeroSolicitud) return;
+
+        horariosOcupados = new Set(datos.horarios);
+
+        actualizarHorarios();
+
+    } catch (error) {
+
+        console.error(error);
+
+        horariosOcupados.clear();
+
+        actualizarHorarios();
+    }
 }
 
 
@@ -135,6 +221,9 @@ function dibujarCalendario() {
 
 function elegirDia(fecha, objetoFecha) {
     campoFecha.value = fecha;
+
+cargarHorariosOcupados();
+
     errorFecha.hidden = true;
 
     textoFecha.textContent =
@@ -215,6 +304,9 @@ formulario.addEventListener('submit', e => {
     }
 });
 
+
+
+
 dibujarCalendario();
 
 if (campoFecha.value) {
@@ -222,5 +314,7 @@ if (campoFecha.value) {
 }
 
 actualizarHorarios();
+cargarHorariosOcupados();
+
 
 setInterval(actualizarHorarios, 30000);

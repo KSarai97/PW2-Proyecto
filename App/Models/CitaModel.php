@@ -61,33 +61,78 @@ class CitaModel {
     // =====================================
     // VERIFICAR HORARIO OCUPADO
     // =====================================
+public function horarioOcupado(
+    string $especialistaId,
+    string $fecha,
+    string $hora,
+    ?string $excluirCitaId = null
+): bool {
 
-    public function horarioOcupado(
-        string $especialistaId,
-        string $fecha,
-        string $hora,
-        ?string $excluirCitaId = null
-    ): bool {
+    $filtro = [
+        'especialista_id' => $especialistaId,
+        'fecha' => $fecha,
+        'hora' => $hora,
+        'estado' => 'Pendiente'
+    ];
 
-        $filtro = [
-            'especialista_id' => $especialistaId,
-            'fecha' => $fecha,
-            'hora' => $hora,
-            'estado' => ['$ne' => 'Cancelada']
-        ];
-
-        if ($excluirCitaId !== null) {
-            try {
-                $filtro['_id'] = [
-                    '$ne' => new ObjectId($excluirCitaId)
-                ];
-            } catch (\Throwable $e) {
-                return true;
-            }
+    if ($excluirCitaId !== null) {
+        try {
+            $filtro['_id'] = [
+                '$ne' => new ObjectId($excluirCitaId)
+            ];
+        } catch (\Throwable $e) {
+            return true;
         }
-
-        return $this->citasCollection->findOne($filtro) !== null;
     }
+
+    return $this->citasCollection->findOne($filtro) !== null;
+}
+
+    // =====================================
+    // OBTENER HORARIOS OCUPADOS
+    // =====================================
+
+public function obtenerHorariosOcupados(
+    string $especialistaId,
+    string $fecha,
+    ?string $excluirCitaId = null
+): array {
+
+    $filtro = [
+        'especialista_id' => $especialistaId,
+        'fecha' => $fecha,
+        'estado' => 'Pendiente'
+    ];
+
+    if ($excluirCitaId !== null) {
+        try {
+            $filtro['_id'] = [
+                '$ne' => new ObjectId($excluirCitaId)
+            ];
+        } catch (\Throwable $e) {
+            return [];
+        }
+    }
+
+    $cursor = $this->citasCollection->find(
+        $filtro,
+        [
+            'projection' => [
+                'hora' => 1
+            ]
+        ]
+    );
+
+    $horarios = [];
+
+    foreach ($cursor as $cita) {
+        if (!empty($cita['hora'])) {
+            $horarios[] = (string) $cita['hora'];
+        }
+    }
+
+    return $horarios;
+}
 
     // =====================================
     // REGISTRAR CITA

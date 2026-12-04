@@ -208,6 +208,14 @@ $fechaTexto = '';
     La hora seleccionada no es válida. Por favor, elige un horario
     posterior a la hora actual.
 </p>
+<?php if ($data['mensajeError'] === 'ocupado'): ?>
+
+    <p class="form-error" role="alert">
+        Este horario ya fue reservado por otro paciente.
+        Por favor, selecciona otro horario disponible.
+    </p>
+
+<?php endif; ?>
         </fieldset>
 
         <fieldset>

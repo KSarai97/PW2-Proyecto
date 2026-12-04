@@ -406,3 +406,19 @@ legend {
 .time-option.hora-deshabilitada span {
     text-decoration: line-through;
 }
+
+.time-option.hora-ocupada {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.time-option.hora-ocupada span {
+    text-decoration: line-through;
+}
+
+.time-option.hora-deshabilitada {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
