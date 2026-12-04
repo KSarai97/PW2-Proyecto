@@ -25,6 +25,15 @@ hoy.setHours(0, 0, 0, 0);
 let anio = hoy.getFullYear();
 let mes = hoy.getMonth();
 
+if (campoFecha.value) {
+    const partes = campoFecha.value.split('-');
+
+    if (partes.length === 3) {
+        anio = Number(partes[0]);
+        mes = Number(partes[1]) - 1;
+    }
+}
+
 function pad(n) {
     return String(n).padStart(2, '0');
 }
@@ -137,6 +146,28 @@ function elegirDia(fecha, objetoFecha) {
     dibujarCalendario();
 }
 
+function mostrarFechaSeleccionada(fecha) {
+
+    if (!fecha) return;
+
+    const [anioFecha, mesFecha, diaFecha] = fecha
+        .split('-')
+        .map(Number);
+
+    const objetoFecha = new Date(
+        anioFecha,
+        mesFecha - 1,
+        diaFecha
+    );
+
+    textoFecha.textContent =
+        'Día elegido: ' +
+        DIAS[objetoFecha.getDay()] + ' ' +
+        objetoFecha.getDate() + ' de ' +
+        MESES[objetoFecha.getMonth()].toLowerCase() +
+        ' de ' + objetoFecha.getFullYear();
+}
+
 function cambiarMes(delta) {
     const nuevaFecha = new Date(anio, mes + delta, 1);
 
@@ -183,6 +214,11 @@ formulario.addEventListener('submit', e => {
 });
 
 dibujarCalendario();
+
+if (campoFecha.value) {
+    mostrarFechaSeleccionada(campoFecha.value);
+}
+
 actualizarHorarios();
 
 setInterval(actualizarHorarios, 30000);

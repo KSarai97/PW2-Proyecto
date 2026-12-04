@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../../vendor/autoload.php';
 
@@ -57,7 +56,9 @@ $fechaTexto = '';
 <div class="container">
 
     <div class="form-header">
-        <h1>Agendar cita</h1>
+       <h1>
+    <?= $data['citaEditar'] ? 'Modificar cita' : 'Agendar cita' ?>
+</h1>
         <p>Elige a tu especialista y el día y la hora que mejor te acomoden.</p>
     </div>
 
@@ -94,10 +95,19 @@ $fechaTexto = '';
             <div class="field">
                 <label for="modalidad">Modalidad</label>
 
-                <select id="modalidad" name="modalidad" required>
-                    <option value="Presencial">Presencial (Consultorio)</option>
-                    <option value="En línea">En línea (Videollamada)</option>
-                </select>
+               <select id="modalidad" name="modalidad" required>
+
+    <option value="Presencial"
+        <?= $data['modalidadSeleccionada'] === 'Presencial' ? 'selected' : '' ?>>
+        Presencial (Consultorio)
+    </option>
+
+    <option value="En línea"
+        <?= $data['modalidadSeleccionada'] === 'En línea' ? 'selected' : '' ?>>
+        En línea (Videollamada)
+    </option>
+
+</select>
             </div>
 
         </fieldset>
@@ -136,7 +146,21 @@ $fechaTexto = '';
 
                 </div>
 
-                <input type="hidden" id="fecha" name="fecha">
+               <input
+    type="hidden"
+    id="fecha"
+    name="fecha"
+    value="<?= $e($data['fechaSeleccionada']) ?>"
+>
+<?php if ($data['citaEditar']): ?>
+
+    <input
+        type="hidden"
+        name="id_cita"
+        value="<?= $e($data['citaEditar']['_id']) ?>"
+    >
+
+<?php endif; ?>
 
                 <p class="picked-date" id="fecha-elegida" aria-live="polite">
                     Aún no eliges un día.
@@ -150,32 +174,35 @@ $fechaTexto = '';
 
             <div class="time-slots" role="group" aria-labelledby="horas-label">
 
-                <label class="time-option">
-                    <input type="radio" name="hora" value="10:00" required>
-                    <span>10:00 AM</span>
-                </label>
+    <?php
+    $horarios = [
+        '10:00' => '10:00 AM',
+        '11:00' => '11:00 AM',
+        '12:00' => '12:00 PM',
+        '16:00' => '04:00 PM',
+        '17:00' => '05:00 PM'
+    ];
+    ?>
 
-                <label class="time-option">
-                    <input type="radio" name="hora" value="11:00">
-                    <span>11:00 AM</span>
-                </label>
+    <?php foreach ($horarios as $valor => $etiqueta): ?>
 
-                <label class="time-option">
-                    <input type="radio" name="hora" value="12:00">
-                    <span>12:00 PM</span>
-                </label>
+        <label class="time-option">
 
-                <label class="time-option">
-                    <input type="radio" name="hora" value="16:00">
-                    <span>04:00 PM</span>
-                </label>
+            <input
+                type="radio"
+                name="hora"
+                value="<?= $e($valor) ?>"
+                <?= $data['horaSeleccionada'] === $valor ? 'checked' : '' ?>
+                <?= $valor === '10:00' ? 'required' : '' ?>
+            >
 
-                <label class="time-option">
-                    <input type="radio" name="hora" value="17:00">
-                    <span>05:00 PM</span>
-                </label>
+            <span><?= $e($etiqueta) ?></span>
 
-            </div>
+        </label>
+
+    <?php endforeach; ?>
+
+</div>
 
         </fieldset>
 
@@ -185,8 +212,12 @@ $fechaTexto = '';
             <div class="field">
                 <label for="motivo">Lo que quieras compartir</label>
 
-                <textarea id="motivo" name="motivo" rows="3"
-                    placeholder="Cuéntanos lo que quieras. Si prefieres, déjalo en blanco y háblalo en la sesión."></textarea>
+                <textarea
+    id="motivo"
+    name="motivo"
+    rows="3"
+    placeholder="Cuéntanos lo que quieras. Si prefieres, déjalo en blanco y háblalo en la sesión."
+><?= $e($data['motivoSeleccionado']) ?></textarea>
             </div>
         </fieldset>
 
@@ -195,7 +226,9 @@ $fechaTexto = '';
         </p>
 
         <div class="form-actions">
-            <button type="submit">Confirmar cita</button>
+            <button type="submit">
+    <?= $data['citaEditar'] ? 'Guardar modificaciones' : 'Confirmar cita' ?>
+</button>
         </div>
 
     </form>
