@@ -1,0 +1,126 @@
+.container {
+    width: 100%;
+    max-width: 640px;
+    margin: 16px auto;
+    padding: 34px;
+    background-color: var(--superficie);
+    border: 1px solid var(--linea);
+    border-radius: 36px;
+    box-shadow: var(--sombra);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.form-header h1 {
+    font-size: 32px;
+    line-height: 1.25;
+    color: var(--tinta);
+    margin-bottom: 8px;
+}
+
+.form-header h1 em {
+    color: var(--salvia-oscuro);
+    font-style: normal;
+}
+
+.form-header p {
+    color: var(--tinta-suave);
+    font-size: 16px;
+}
+
+fieldset {
+    border: 1px solid var(--linea);
+    border-radius: 22px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+legend {
+    padding: 0 10px;
+    color: var(--salvia-oscuro);
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field:last-child {
+    margin-bottom: 0;
+}
+
+.field label,
+.group-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--tinta);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.field input[type="date"],
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    color: var(--tinta);
+    font-family: inherit;
+    font-size: 16px;
+    background-color: var(--fondo);
+    border: 1px solid var(--linea);
+    border-radius: 14px;
+}
+
+.field textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.field input[type="date"]:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: 3px solid var(--salvia-oscuro);
+    outline-offset: 2px;
+}
+
+.form-actions {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.form-actions button {
+    width: 70%;
+    padding: 15px;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--salvia-oscuro);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.4s ease;
+}
+
+.form-actions button:hover {
+    background-color: #2f5348;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 24px 16px;
+        border-radius: 28px;
+    }
+
+    fieldset {
+        padding: 16px 12px;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}

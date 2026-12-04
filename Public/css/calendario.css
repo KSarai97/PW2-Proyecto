@@ -1,0 +1,271 @@
+.calendar-container {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 34px;
+    background-color: var(--superficie);
+    border: 1px solid var(--linea);
+    border-radius: 36px;
+    box-shadow: var(--sombra);
+}
+
+.calendar-header {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.calendar-header h1 {
+    font-size: 32px;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    color: var(--tinta);
+}
+
+.calendar-header h1 em {
+    color: var(--salvia-oscuro);
+    font-style: normal;
+}
+
+.month-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.month-navigation h2 {
+    min-width: 190px;
+    font-size: 21px;
+    color: var(--salvia-oscuro);
+}
+
+.nav-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--fondo-suave);
+    color: var(--tinta);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.4s ease;
+}
+
+.nav-btn:hover {
+    background-color: var(--salvia);
+    color: #ffffff;
+}
+
+.nav-btn:focus-visible {
+    outline: 3px solid var(--salvia-oscuro);
+    outline-offset: 3px;
+}
+
+/* GRILLA */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 32px;
+}
+
+.day-label {
+    text-align: center;
+    font-weight: 700;
+    color: var(--tinta-suave);
+    padding: 10px 0;
+    font-size: 15px;
+}
+
+.calendar-day {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    min-height: 78px;
+    padding: 8px;
+    background-color: var(--fondo);
+    border: 1px solid transparent;
+    border-radius: 14px;
+    font-size: 15px;
+    color: var(--tinta);
+}
+
+.calendar-day.empty {
+    background: transparent;
+}
+
+.calendar-day.has-event {
+    background-color: var(--fondo-suave);
+    border-color: var(--salvia);
+}
+
+.calendar-day.today {
+    border-color: var(--salvia-oscuro);
+    border-width: 2px;
+    font-weight: 700;
+}
+
+.event-pill {
+    display: block;
+    padding: 3px 6px;
+    background-color: var(--salvia-oscuro);
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.event-pill.pendiente {
+    background-color: var(--calido);
+    color: var(--tinta);
+}
+
+.event-pill:hover {
+    text-decoration: underline;
+}
+
+.event-pill:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 2px;
+}
+
+/* LISTADO DE CITAS */
+
+.upcoming-appointments {
+    border-top: 1px solid var(--linea);
+    padding-top: 24px;
+}
+
+.upcoming-appointments h3 {
+    font-size: 19px;
+    color: var(--tinta);
+    margin-bottom: 16px;
+}
+
+.appointment-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background-color: var(--fondo);
+    border-radius: 18px;
+}
+
+.appointment-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    background-color: var(--salvia-oscuro);
+    color: #ffffff;
+    border-radius: 16px;
+}
+
+.appointment-date .day {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.appointment-date .month {
+    font-size: 12px;
+}
+
+.appointment-info {
+    flex: 1;
+}
+
+.appointment-info strong {
+    font-size: 16px;
+    color: var(--tinta);
+}
+
+.appointment-info p {
+    font-size: 14px;
+    color: var(--tinta-suave);
+    margin-top: 2px;
+}
+
+.appointment-status {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.4s ease;
+}
+
+.status-confirmed {
+    background-color: var(--salvia-oscuro);
+    color: #ffffff;
+}
+
+.status-confirmed:hover {
+    background-color: #2f5348;
+}
+
+.status-pending {
+    background-color: var(--calido);
+    color: var(--tinta);
+}
+
+.status-pending:hover {
+    background-color: #efd6bd;
+}
+
+.no-citas {
+    padding: 18px;
+    background-color: var(--fondo);
+    border-radius: 18px;
+    color: var(--tinta-suave);
+}
+
+.no-citas a {
+    color: var(--salvia-oscuro);
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .calendar-container {
+        padding: 22px 14px;
+        border-radius: 28px;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-day {
+        min-height: 58px;
+        padding: 5px;
+        font-size: 13px;
+        border-radius: 10px;
+    }
+
+    .event-pill {
+        font-size: 0;
+        width: 10px;
+        height: 10px;
+        padding: 0;
+        align-self: center;
+    }
+
+    .appointment-card {
+        flex-wrap: wrap;
+    }
+
+    .appointment-status {
+        width: 100%;
+        text-align: center;
+    }
+}

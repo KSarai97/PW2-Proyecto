@@ -1,24 +1,30 @@
+
 <!DOCTYPE html>
-<html lang="es"> 
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/calendario.css">
-    <link rel="stylesheet" href="css/citas.css">
-    <link rel="icon" type="image/png" href="img/logo.png">
+
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/calendario.css">
+    <link rel="stylesheet" href="../css/citas.css">
+
+    <link rel="icon" type="image/png" href="../img/logo.png">
+
     <title>Agendar Cita</title>
 </head>
+
 <body>
     <header class="site-header">
         <nav class="navbar">
             <ul>
-                <li><a href="index.php">Página principal</a></li>
+                <li><a href="../../index.php">Página principal</a></li>
                 <li><a href="perfilUs.php">Perfil de usuario</a></li>
-                <li><a href="perfilEspecialista.php">Perfil especialista</a></li>
-                <li><a href="calendario.php">Calendario de citas</a></li>
-                <li><a href="foro.html">Foro</a></li>
+                <li><a href="Especialistas.php">Perfil especialista</a></li>
+                <li><a href="calendario.html">Calendario de citas</a></li>
+                <li><a href="Foro.php">Foro</a></li>
                 <li><a href="login.html" title="Cerrar sesión">Cerrar sesión</a></li>
             </ul>
         </nav>
@@ -56,7 +62,6 @@
                 <fieldset>
                     <legend>Fecha y horario</legend>
 
-                    <!-- Calendario para elegir el día: se genera en js/citas.js -->
                     <div class="picker">
                         <div class="month-navigation">
                             <button type="button" class="nav-btn" id="mes-anterior" aria-label="Mes anterior">&lt;</button>
@@ -75,10 +80,13 @@
                         </div>
 
                         <input type="hidden" id="fecha" name="fecha">
-                        <p class="picked-date" id="fecha-elegida" aria-live="polite">Aún no eliges un día.</p>
+                        <p class="picked-date" id="fecha-elegida" aria-live="polite">
+                            Aún no eliges un día.
+                        </p>
                     </div>
 
                     <p class="group-label" id="horas-label">Horario disponible</p>
+
                     <div class="time-slots" role="group" aria-labelledby="horas-label">
                         <label class="time-option"><input type="radio" name="hora" value="10:00" required><span>10:00 AM</span></label>
                         <label class="time-option"><input type="radio" name="hora" value="11:00"><span>11:00 AM</span></label>
@@ -90,13 +98,17 @@
 
                 <fieldset>
                     <legend>Motivo o notas (opcional)</legend>
+
                     <div class="field">
                         <label for="motivo">Lo que quieras compartir</label>
-                        <textarea id="motivo" name="motivo" rows="3" placeholder="Cuéntanos lo que quieras. Si prefieres, déjalo en blanco y hablarlo en la sesión."></textarea>
+                        <textarea id="motivo" name="motivo" rows="3"
+                            placeholder="Cuéntanos lo que quieras. Si prefieres, déjalo en blanco y hablarlo en la sesión."></textarea>
                     </div>
                 </fieldset>
 
-                <p class="form-error" id="fecha-error" role="alert" hidden>Elige un día en el calendario para continuar.</p>
+                <p class="form-error" id="fecha-error" role="alert" hidden>
+                    Elige un día en el calendario para continuar.
+                </p>
 
                 <div class="form-actions">
                     <button type="submit">Confirmar cita</button>
@@ -109,6 +121,6 @@
         <p>&copy; 2026 Brote psique. Todos los derechos reservados.</p>
     </footer>
 
-    <script src="js/citas.js"></script>
+    <script src="../js/citas.js"></script>
 </body>
 </html>
