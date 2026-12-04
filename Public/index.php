@@ -19,17 +19,17 @@ define('BASE_URL', 'http://localhost:8000/');
         <nav class="navbar" aria-label="Navegación principal">
             <ul>
                 <?php if ($usuarioAutenticado): ?>
-                    <li><a href="/Views/perfilUs.php" title="Mira tu perfil">Mi perfil</a></li>
+                    <li><a href="/Public/Views/PerfilUs.php" title="Mira tu perfil">Mi perfil</a></li>
                     <?php if (($_SESSION['rol'] ?? '') === '2'): ?>
                         <li><a href="/Views/adminRegistro.php" title="Registrar usuarios y asignar roles">Administrar usuarios</a></li>
                     <?php endif; ?>
-                    <li><a href="/Views/Especialistas.php" title="Conoce a nuestros especialistas">Especialistas</a></li>
-                    <li><a href="/Views/citas.php" title="Agendar cita">Agendar citas</a></li>
-                    <li><a href="/Views/calendario.php" title="Calendario">Calendario de citas</a></li>
-                    <li><a href="/Views/Foro.php" title="Foro">Foro</a></li>
-                    <li><a href="/Views/logout.php" title="Cerrar sesión">Cerrar sesión</a></li>
+                    <li><a href="/Public/Views/Especialistas.php" title="Conoce a nuestros especialistas">Especialistas</a></li>
+                    <li><a href="/Public/Views/citas.php" title="Agendar cita">Agendar citas</a></li>
+                    <li><a href="/Public/Views/calendario.php" title="Calendario">Calendario de citas</a></li>
+                    <li><a href="/Public/Views/Foro.php" title="Foro">Foro</a></li>
+                    <li><a href="/Public/Views/logout.php" title="Cerrar sesión">Cerrar sesión</a></li>
                 <?php else: ?>
-                    <li><a href="Views/login.html" title="Iniciar sesión">Iniciar sesión</a></li>
+                    <li><a href="/Public/Views/login.html" title="Iniciar sesión">Iniciar sesión</a></li>
                 <?php endif; ?>
             </ul>
         </nav>
