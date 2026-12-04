@@ -44,7 +44,7 @@ $esEspecialista = (
                 <?php endif; ?>
 
                 <li>
-                    <a href="citas.html" title="¿Necesitas agendar una cita con un especialista? Aquí es">Agendar citas</a>
+                    <a href="citas.php" title="¿Necesitas agendar una cita con un especialista? Aquí es">Agendar citas</a>
                 </li>
 
                 <li>
@@ -55,9 +55,7 @@ $esEspecialista = (
                     <a href="foro.html" title="Mira los artículos creados por nuestros especialistas">Foro</a>
                 </li>
 
-                <li>
-                    <a href="login.html" title="Cerrar sesión">Cerrar sesión</a>
-                </li>
+                <li><a href="logout.php" title="Cerrar sesión">Cerrar sesión</a></li>
             </ul>
         </nav>
     </header>
@@ -93,88 +91,120 @@ $esEspecialista = (
 
             <div class="services-container">
 
-                <?php
-                // Leer el archivo JSON para extraer los especialistas registrados
-                $archivoJson = 'datos.json';
-                $especialistasEncontrados = false;
+               <?php
+require_once __DIR__ . '/Data/Conexion.php';
 
-                if (file_exists($archivoJson)) {
-                    $jsonData = file_get_contents($archivoJson);
-                    $data = json_decode($jsonData, true);
+$db = Conexion::conectar();
 
-                    if (isset($data['usuarios'])) {
-                        foreach ($data['usuarios'] as $user) {
-                            // Verificamos si el usuario tiene rol de especialista (1)
-                            if (isset($user['rol']) && $user['rol'] == '1') {
-                                $especialistasEncontrados = true;
-                                
-                                // Obtenemos los datos del especialista (nombre, usuario, avatar, etc.)
-                                $nombreCompleto = trim(($user['nombre'] ?? '') . ' ' . ($user['apellido_paterno'] ?? ''));
-                                if (empty($nombreCompleto)) {
-                                    $nombreCompleto = $user['usuario'];
-                                }
-                                $avatar = !empty($user['avatar']) ? $user['avatar'] : 'foto_perfil/default.png';
-                                $nombreUsuarioUrl = urlencode($user['usuario']);
-                                ?>
+$especialistasEncontrados = false;
 
-                                <!-- Tarjeta dinámica de especialista -->
-                                <article class="service-card">
+// Buscar usuarios con rol de especialista
+$documentos = $db->usuarios->find([
+    'usuarios.rol' => '1'
+]);
 
-                                    <div class="service-icon">
-                                        ♡
-                                    </div>
+foreach ($documentos as $documento) {
 
-                                    <!-- Avatar o imagen del especialista -->
-                                    <div style="text-align: center; margin-bottom: 10px;">
-                                        <img src="<?php echo htmlspecialchars($avatar); ?>" alt="Foto de <?php echo htmlspecialchars($nombreCompleto); ?>" width="90" height="90" style="border-radius: 50%; object-fit: cover; border: 2px solid #8bd4b6;">
-                                    </div>
+    if (!isset($documento['usuarios'])) {
+        continue;
+    }
 
-                                    <h3><?php echo htmlspecialchars($nombreCompleto); ?></h3>
+    foreach ($documento['usuarios'] as $user) {
 
-                                    <p class="specialty">
-                                        Psicología Clínica / Especialista Verificado
-                                    </p>
+        if (!isset($user['rol']) || $user['rol'] != '1') {
+            continue;
+        }
 
-                                    <div class="service-details">
-                                        <div class="detail">
-                                            <span>Modalidad</span>
-                                            <strong>Presencial y En línea</strong>
-                                        </div>
+        $especialistasEncontrados = true;
 
-                                        <div class="detail">
-                                            <span>Duración</span>
-                                            <strong>50 minutos</strong>
-                                        </div>
-                                    </div>
+        $nombreCompleto = trim(
+            ($user['nombre'] ?? '') . ' ' .
+            ($user['apellido_paterno'] ?? '')
+        );
 
-                                    <div class="service-price">
-                                        <small>Sesión desde</small>
-                                        <strong>$500 MXN</strong>
-                                    </div>
+        if (empty($nombreCompleto)) {
+            $nombreCompleto = $user['usuario'] ?? 'Especialista';
+        }
 
-                                    <!-- Botones de acción: Agendar o Ver su perfil dinámico -->
-                                    <div style="display: flex; gap: 8px; margin-top: 15px;">
-                                        <a href="citas.html" class="service-button" style="flex: 1; text-align: center; padding: 8px; font-size: 14px;">
-                                            Agendar cita
-                                        </a>
-                                        <a href="ver_perfil.php?usuario=<?php echo $nombreUsuarioUrl; ?>" class="service-button" style="flex: 1; text-align: center; padding: 8px; font-size: 14px; background-color: #4d6366;">
-                                            Ver perfil
-                                        </a>
-                                    </div>
+        $avatar = !empty($user['avatar'])
+            ? $user['avatar']
+            : 'foto_perfil/default.png';
 
-                                </article>
+        $nombreUsuarioUrl = urlencode($user['usuario'] ?? '');
 
-                                <?php
-                            }
-                        }
-                    }
-                }
+        ?>
 
-                // Si no hay ningún especialista registrado todavía en el JSON
-                if (!$especialistasEncontrados) {
-                    echo '<p style="text-align: center; width: 100%; color: #4d6366; font-style: italic;">Próximamente tendremos especialistas disponibles en el sistema.</p>';
-                }
-                ?>
+        <article class="service-card">
+
+            <div class="service-icon">
+                ♡
+            </div>
+
+            <div style="text-align: center; margin-bottom: 10px;">
+                <img
+                    src="<?= htmlspecialchars($avatar) ?>"
+                    alt="Foto de <?= htmlspecialchars($nombreCompleto) ?>"
+                    width="90"
+                    height="90"
+                    style="border-radius: 50%; object-fit: cover; border: 2px solid #8bd4b6;"
+                >
+            </div>
+
+            <h3><?= htmlspecialchars($nombreCompleto) ?></h3>
+
+            <p class="specialty">
+                Psicología Clínica / Especialista Verificado
+            </p>
+
+            <div class="service-details">
+
+                <div class="detail">
+                    <span>Modalidad</span>
+                    <strong>Presencial y En línea</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Duración</span>
+                    <strong>50 minutos</strong>
+                </div>
+
+            </div>
+
+            <div class="service-price">
+                <small>Sesión desde</small>
+                <strong>$500 MXN</strong>
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-top: 15px;">
+
+                <a
+                    href="citas.php"
+                    class="service-button"
+                    style="flex: 1; text-align: center; padding: 8px; font-size: 14px;"
+                >
+                    Agendar cita
+                </a>
+
+                <a
+                    href="perfilEspecialista.php?usuario=<?= $nombreUsuarioUrl ?>"
+                    class="service-button"
+                    style="flex: 1; text-align: center; padding: 8px; font-size: 14px; background-color: #4d6366;"
+                >
+                    Ver perfil
+                </a>
+
+            </div>
+
+        </article>
+
+        <?php
+    }
+}
+
+if (!$especialistasEncontrados) {
+    echo '<p style="text-align: center; width: 100%; color: #4d6366; font-style: italic;">Próximamente tendremos especialistas disponibles en el sistema.</p>';
+}
+?>
 
             </div>
 

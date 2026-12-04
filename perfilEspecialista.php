@@ -1,55 +1,84 @@
 <?php
 session_start();
 
-// 1. Verificar si ha iniciado sesión general
-if (!isset($_SESSION['usuario'])) {
+require_once __DIR__ . '/Data/Conexion.php';
+
+// Comprobar que exista una sesión
+if (!isset($_SESSION['id_usuario'])) {
     header("Location: login.html");
     exit();
 }
 
+$db = Conexion::conectar();
+
+// Identificar al usuario que inició sesión
 $usuarioLogueado = $_SESSION['usuario'];
-$archivoJson = 'datos.json';
 
-// Leer datos del JSON
-if (file_exists($archivoJson)) {
-    $jsonData = file_get_contents($archivoJson);
-    $data = json_decode($jsonData, true);
-} else {
-    $data = ["usuarios" => [], "citas" => []];
-}
-
-// 2. Determinar a qué usuario se va a consultar (si mandan ?usuario=X en la URL, se usa; si no, se muestra el propio)
+// Determinar el perfil que se quiere consultar
 $usuarioAconsultar = $_GET['usuario'] ?? $usuarioLogueado;
 
+// Buscar en MongoDB
+$documento = $db->usuarios->findOne([
+    'usuarios.usuario' => $usuarioAconsultar
+]);
+
 $datosPerfil = null;
-foreach ($data['usuarios'] as $user) {
-    if ($user['usuario'] === $usuarioAconsultar) {
-        $datosPerfil = $user;
-        break;
+
+if ($documento && isset($documento['usuarios'])) {
+
+    foreach ($documento['usuarios'] as $user) {
+
+        if ($user['usuario'] === $usuarioAconsultar) {
+            $datosPerfil = $user;
+            break;
+        }
+
     }
 }
 
-// Si no existe el usuario buscado
+// Si no existe el usuario
 if (!$datosPerfil) {
-    echo "<h2 style='text-align:center; margin-top:50px;'>El perfil solicitado no existe.</h2>";
-    echo "<p style='text-align:center;'><a href='index.html'>Volver a la página principal</a></p>";
-    exit();
+    http_response_code(404);
+    exit("El perfil solicitado no existe.");
 }
 
-// Saber si es el propio perfil del usuario conectado y si es especialista
-$esSuPropioPerfil = ($usuarioAconsultar === $usuarioLogueado);
-$esEspecialista = (isset($datosPerfil['rol']) && $datosPerfil['rol'] == '1');
+// Determinar si es el propio perfil
+$esSuPropioPerfil = (
+    $usuarioAconsultar === $usuarioLogueado
+);
 
-// Calcular edad si tiene fecha de nacimiento
+// Comprobar rol
+$esEspecialista = (
+    isset($datosPerfil['rol']) &&
+    $datosPerfil['rol'] == '1'
+);
+
+// Calcular edad
 $edad = "No especificada";
+
 if (!empty($datosPerfil['fecha_nacimiento'])) {
-    $nacimiento = new DateTime($datosPerfil['fecha_nacimiento']);
-    $hoy = new DateTime();
-    $edad = $hoy->diff($nacimiento)->y . " años";
+
+    try {
+        $nacimiento = new DateTime($datosPerfil['fecha_nacimiento']);
+        $hoy = new DateTime();
+
+        $edad = $hoy->diff($nacimiento)->y . " años";
+
+    } catch (Exception $e) {
+        $edad = "No especificada";
+    }
 }
 
-$generoTexto = (isset($datosPerfil['genero']) && $datosPerfil['genero'] == '1') ? 'Femenino' : 'Masculino';
+// Determinar género
+$generoTexto = (
+    isset($datosPerfil['genero']) &&
+    $datosPerfil['genero'] == '1'
+) ? 'Femenino' : 'Masculino';
+
 ?>
+
+
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -65,10 +94,10 @@ $generoTexto = (isset($datosPerfil['genero']) && $datosPerfil['genero'] == '1') 
         <nav class="navbar">
             <ul>
                 <li><a href="index.php">Página principal</a></li>
-                <li><a href="citas.html">Agendar citas</a></li>
+                <li><a href="citas.php">Agendar citas</a></li>
                 <li><a href="calendario.php">Calendario de citas</a></li>
                 <li><a href="foro.html">Foro</a></li>
-                <li><a href="login.html" title="Cerrar sesión">Cerrar sesión</a></li>
+                 <li><a href="logout.php" title="Cerrar sesión">Cerrar sesión</a></li>
             </ul>
         </nav>
     </header>

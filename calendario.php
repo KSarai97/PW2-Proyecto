@@ -1,3 +1,12 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['id_usuario'])) {
+    header("Location: login.html");
+    exit();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -18,7 +27,7 @@
                 <li><a href="perfilEspecialista.php">Perfil especialista</a></li>
                 <li><a href="citas.php">Agendar citas</a></li>
                 <li><a href="foro.html">Foro</a></li>
-                <li><a href="login.html" title="Cerrar sesión">Cerrar sesión</a></li>
+                 <li><a href="logout.php" title="Cerrar sesión">Cerrar sesión</a></li>
             </ul>
         </nav>
     </header>
