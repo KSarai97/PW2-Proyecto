@@ -38,48 +38,50 @@ function pad(n) {
     return String(n).padStart(2, '0');
 }
 
+
 function actualizarHorarios() {
+
     if (!campoFecha.value) return;
 
     const ahora = new Date();
-
-    const fechaActual =
-        ahora.getFullYear() + '-' +
-        pad(ahora.getMonth() + 1) + '-' +
-        pad(ahora.getDate());
 
     const horarios = document.querySelectorAll(
         'input[name="hora"]'
     );
 
     horarios.forEach(radio => {
-        let deshabilitar = false;
 
-        if (campoFecha.value < fechaActual) {
-            deshabilitar = true;
-        } else if (campoFecha.value === fechaActual) {
-            const [horas, minutos] = radio.value.split(':');
+        const [horas, minutos] = radio.value.split(':').map(Number);
 
-            const horaSeleccionada = new Date();
-            horaSeleccionada.setHours(
-                Number(horas),
-                Number(minutos),
-                0,
-                0
-            );
+        const fechaHoraCita = new Date(
+            campoFecha.value + 'T00:00:00'
+        );
 
-            if (horaSeleccionada <= ahora) {
-                deshabilitar = true;
-            }
-        }
+        fechaHoraCita.setHours(horas, minutos, 0, 0);
+
+        // Bloquear horarios anteriores o iguales a la hora actual.
+        const deshabilitar = fechaHoraCita <= ahora;
 
         radio.disabled = deshabilitar;
 
+        // Si el horario seleccionado ya pasó, quitar la selección.
         if (deshabilitar && radio.checked) {
             radio.checked = false;
         }
+
+        // Indicar visualmente que el horario no está disponible.
+        const etiqueta = radio.closest('.time-option');
+
+        if (etiqueta) {
+            etiqueta.classList.toggle(
+                'hora-deshabilitada',
+                deshabilitar
+            );
+        }
+
     });
 }
+
 
 function dibujarCalendario() {
     titulo.textContent = MESES[mes] + ' ' + anio;

@@ -204,6 +204,10 @@ $fechaTexto = '';
 
 </div>
 
+<p class="form-error" id="hora-error" role="alert" hidden>
+    La hora seleccionada no es válida. Por favor, elige un horario
+    posterior a la hora actual.
+</p>
         </fieldset>
 
         <fieldset>

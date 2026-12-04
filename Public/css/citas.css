@@ -396,3 +396,13 @@ legend {
     font-size: 12px;
     font-weight: 700;
 }
+
+.time-option.hora-deshabilitada {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.time-option.hora-deshabilitada span {
+    text-decoration: line-through;
+}
