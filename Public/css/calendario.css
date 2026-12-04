@@ -1,7 +1,13 @@
+.main-content {
+    flex: 1;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 40px 15px 70px;
+}
+
 .calendar-container {
     width: 100%;
     max-width: 860px;
-    margin: 0 auto;
     padding: 34px;
     background-color: var(--superficie);
     border: 1px solid var(--linea);
@@ -15,15 +21,9 @@
 }
 
 .calendar-header h1 {
-    font-size: 32px;
-    line-height: 1.25;
+    font-size: 30px;
     margin-bottom: 16px;
     color: var(--tinta);
-}
-
-.calendar-header h1 em {
-    color: var(--salvia-oscuro);
-    font-style: normal;
 }
 
 .month-navigation {
@@ -103,6 +103,7 @@
     border-color: var(--salvia);
 }
 
+/* Hoy: anillo suave, sin colores de alarma */
 .calendar-day.today {
     border-color: var(--salvia-oscuro);
     border-width: 2px;
@@ -235,6 +236,8 @@
     font-weight: 700;
 }
 
+/* RESPONSIVE */
+
 @media (max-width: 700px) {
     .calendar-container {
         padding: 22px 14px;
@@ -268,4 +271,134 @@
         width: 100%;
         text-align: center;
     }
+}
+
+
+/* BOTÓN MODIFICAR CITA */
+
+.btn-modificar {
+    display: inline-block;
+    padding: 8px 14px;
+    background-color: var(--salvia-oscuro);
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.btn-modificar:hover {
+    background-color: #2f5348;
+}
+
+.btn-modificar:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .btn-modificar {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   ESTADO DE CITA CANCELADA
+===================================== */
+
+.status-cancelled {
+    background-color: #f5dddd;
+    color: #a33d3d;
+}
+
+/* Citas canceladas en el calendario */
+
+.event-pill.cancelada {
+    background-color: #c45151;
+    color: #ffffff;
+    text-decoration: line-through;
+}
+
+/* =====================================
+   BOTONES CIRCULARES DE ACCIONES
+===================================== */
+
+.appointment-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.btn-accion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    border: none;
+    border-radius: 50%;
+
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 700;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                transform 0.2s ease;
+}
+
+/* Modificar */
+
+.btn-modificar {
+    background-color: #e1eee7;
+    color: #426d5b;
+}
+
+.btn-modificar:hover {
+    background-color: #426d5b;
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
+/* Cancelar */
+
+.btn-cancelar {
+    background-color: #f5dddd;
+    color: #b34444;
+}
+
+.btn-cancelar:hover {
+    background-color: #b34444;
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
+/* Accesibilidad */
+
+.btn-accion:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+    .appointment-actions {
+        margin-left: auto;
+    }
+
+}
+/* Estado de cita completada */
+.status-completed {
+    background-color: #d1fae5;
+    color: #065f46;
 }

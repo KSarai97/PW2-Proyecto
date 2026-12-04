@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../../vendor/autoload.php';
+require_once __DIR__ . '/../../vendor/autoload.php';
 
 use App\Controllers\CitaController;
 
@@ -95,7 +95,10 @@ $diasSemana = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
                             <div class="appointment-info">
                                 <strong><?= $e($cita['especialista_nombre']) ?></strong>
                                 <p><?= $e($cita['especialidad']) ?> — <?= $e($cita['hora']) ?> · Modalidad: <?= $e($cita['modalidad']) ?></p>
-                                <p>Disponibilidad del especialista: <?= $e($cita['horarios_especialista']) ?></p>
+                              <p>
+    Disponibilidad del especialista:
+    <?= $e($cita['horarios_especialista'] ?? 'No especificada') ?>
+</p>
                             </div>
                             <span class="appointment-status <?= $e($claseEstado) ?>">
                                 <?= $e($cita['estado']) ?>
