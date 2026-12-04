@@ -26,6 +26,10 @@ class ComposerStaticInit4007a3e45084bdb4e04df7503b28ca6d
         array (
             'MongoDB\\' => 8,
         ),
+        'A' =>
+        array (
+            'App\\' => 4,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
@@ -44,6 +48,10 @@ class ComposerStaticInit4007a3e45084bdb4e04df7503b28ca6d
         'MongoDB\\' =>
         array (
             0 => __DIR__ . '/..' . '/mongodb/mongodb/src',
+        ),
+        'App\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/App',
         ),
     );
 
